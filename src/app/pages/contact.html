@@ -1,0 +1,63 @@
+<app-page-banner lead="Say" accent="hello" crumb="Contact" />
+
+<section class="mt-130 lg-mt-80">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-5">
+        <div class="title-four">
+          <h2 class="fw-bold">Tell us what you need.</h2>
+        </div>
+        <p class="fs-22 text-dark pe-xxl-5 mt-40 md-mt-10 mb-40">
+          Ask a question, get help, or ask to join the community. For support, include what you were trying to do and
+          what went wrong.
+        </p>
+      </div>
+      <div class="col-lg-7">
+        <form class="contact-form ms-xxl-5" [formGroup]="form" (ngSubmit)="send()" novalidate>
+          <div>
+            <label for="name">Name</label>
+            <input id="name" type="text" formControlName="name" autocomplete="name" required
+              [attr.aria-invalid]="invalid('name')" aria-describedby="name-error">
+            <p id="name-error" class="error">@if (invalid('name')) { Enter your name. }</p>
+          </div>
+          <div>
+            <label for="email">Email address</label>
+            <input id="email" type="email" formControlName="email" autocomplete="email" required
+              [attr.aria-invalid]="invalid('email')" aria-describedby="email-error">
+            <p id="email-error" class="error">@if (invalid('email')) { Enter an email address we can reply to. }</p>
+          </div>
+          <div class="mb-35">
+            <label for="topic">What is this about?</label>
+            <select id="topic" formControlName="topic">
+              @for (topic of topics; track topic[0]) { <option [value]="topic[0]">{{ topic[1] }}</option> }
+            </select>
+          </div>
+          <div>
+            <label for="message">Message</label>
+            <textarea id="message" formControlName="message" required [attr.aria-invalid]="invalid('message')"
+              aria-describedby="message-error"></textarea>
+            <p id="message-error" class="error">@if (invalid('message')) { Write a short message. }</p>
+          </div>
+          <input type="checkbox" formControlName="botcheck" class="d-none" tabindex="-1" autocomplete="off"
+            aria-hidden="true">
+
+          <button type="submit" class="btn-eleven" [disabled]="!connected || status() === 'sending'">
+            {{ status() === 'sending' ? 'Sending…' : 'Send message' }}
+          </button>
+          <div role="status" class="form-status">
+            @if (!connected) {
+              The form is not open yet. Please check back soon.
+            } @else if (status() === 'sent') {
+              Thank you. Your message has been sent.
+            } @else if (status() === 'failed') {
+              Your message was not sent. Check your connection and try again.
+            }
+          </div>
+          <p class="mt-20">
+            Messages are delivered through Web3Forms. Read our <a routerLink="/privacy">privacy page</a>.
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

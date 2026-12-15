@@ -1,0 +1,19 @@
+# Private or licensed source material: never publish these
+/profile/
+/piku-template/
+/TODO.md
+.env
+.env.*
+
+# Build output and dependencies
+/dist/
+/node_modules/
+/.angular/
+/out-tsc/
+*.log
+
+# Editors and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
