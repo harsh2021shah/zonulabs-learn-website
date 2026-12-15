@@ -2,7 +2,7 @@
 
 The public website for ZonuLabs Learn, where people learn to build products like the ones made at
 [ZonuLabs](https://labs.societalpro.com). It is a static site built with Angular and hosted on GitHub Pages at
-[learn.societalpro.com](https://learn.societalpro.com).
+[learn.societalpro.com](https://learn.societalpro.com)...
 
 The learning itself happens on a separate community platform. This site introduces it and links to it.
 
