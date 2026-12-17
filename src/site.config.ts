@@ -12,7 +12,7 @@ export const siteConfig = {
   communityUrl: '',
 
   /** Web3Forms access key. It is designed to be public. While empty, the form cannot be sent. */
-  web3formsKey: '',
+  web3formsKey: '0af66eef-cad7-4e73-a3d2-7bc010d90a98',
 
   labsUrl: 'https://labs.societalpro.com',
   linkedinUrl: 'https://www.linkedin.com/in/harshshahofficial/',
